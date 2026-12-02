@@ -109,6 +109,12 @@ class HiddenInvariantBasisTests(unittest.TestCase):
         self.assertIsNone(discovery.certificate)
         self.assertTrue(verify_joint_eigenspace_discovery(operators, discovery))
 
+    def test_modified_discovery_payload_is_rejected(self):
+        operators, _ = hidden_block_fixture(blocked=False)
+        discovery = discover_joint_eigenspace_blocks(operators)
+        forged = replace(discovery, eigenspaces=tuple(reversed(discovery.eigenspaces)))
+        self.assertFalse(verify_joint_eigenspace_discovery(operators, forged))
+
     def test_search_cap_prevents_unbounded_enumeration(self):
         operators, _ = hidden_block_fixture(blocked=False)
         with self.assertRaises(BasisDiscoveryError):
