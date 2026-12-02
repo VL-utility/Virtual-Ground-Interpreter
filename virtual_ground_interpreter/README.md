@@ -477,3 +477,22 @@ for the mathematical contract, API, proof obligations, tests, and limitations.
 Run the focused regression with:
 
     python -m unittest discover -s tests -p 'test_linear_quotients.py' -v
+
+
+## Hidden invariant blocks under change of basis
+
+The research layer can now verify common invariant direct-sum decompositions
+that are invisible in the original coordinate basis. A supplied invertible
+basis B is checked by recomputing every conjugate B^-1 A B and auditing all
+cross-block coefficients. The diagonal blocks may be arbitrary non-scalar
+operators.
+
+A bounded exact search also enumerates joint eigenvectors over GF(p), groups
+them by joint eigenvalue signature, and emits a complete certificate only
+when the discovered joint eigenspaces span the whole space. A partial result
+is explicitly not a proof that no other invariant decomposition exists.
+
+See [HIDDEN_INVARIANT_BASIS_DISCOVERY.md](docs/HIDDEN_INVARIANT_BASIS_DISCOVERY.md)
+and [vgi/invariant_basis.py](vgi/invariant_basis.py). Run:
+
+    python -m unittest discover -s tests -p 'test_invariant_basis.py' -v

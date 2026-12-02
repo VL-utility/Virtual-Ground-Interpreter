@@ -115,6 +115,13 @@ from .linear_quotients import (
     verify_invariant_subspace_certificate, verify_quotient_operator,
 )
 
+from .invariant_basis import (
+    BasisChangeCertificate, BasisDiscoveryError, JointEigenspace,
+    JointEigenspaceDiscovery, certify_common_block_diagonalization,
+    discover_joint_eigenspace_blocks, verify_common_block_diagonalization,
+    verify_joint_eigenspace_discovery,
+)
+
 __version__ = "0.2.0"
 
 __all__ = [
@@ -179,4 +186,8 @@ __all__ = [
     "certify_invariant_subspace", "verify_invariant_subspace_certificate",
     "construct_quotient_operator", "verify_quotient_operator",
     "observability_matrix", "unobservable_subspace",
+    "BasisDiscoveryError", "BasisChangeCertificate", "JointEigenspace",
+    "JointEigenspaceDiscovery", "certify_common_block_diagonalization",
+    "verify_common_block_diagonalization", "discover_joint_eigenspace_blocks",
+    "verify_joint_eigenspace_discovery",
 ]
