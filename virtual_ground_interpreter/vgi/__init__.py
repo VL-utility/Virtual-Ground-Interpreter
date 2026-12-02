@@ -107,6 +107,14 @@ from .neural_topology import (
     build_neural_topology_proof_ground,
 )
 
+from .linear_quotients import (
+    FiniteDimensionalSpace, InvariantSubspaceCertificate, LinearAlgebraError,
+    LinearMap, LinearSubspace, PrimeField, QuotientConstruction,
+    certify_invariant_subspace, construct_quotient_operator,
+    observability_matrix, unobservable_subspace,
+    verify_invariant_subspace_certificate, verify_quotient_operator,
+)
+
 __version__ = "0.2.0"
 
 __all__ = [
@@ -166,4 +174,9 @@ __all__ = [
     "ProofHyperTransition", "ProofObligation", "VerifiedKernelReceipt",
     "NEURAL_TOPOLOGY_ADAPTER_ID", "NEURAL_TOPOLOGY_ADAPTER_VERSION",
     "NeuralTopologyProofError", "NeuralTopologyProofPackage", "build_neural_topology_proof_ground",
+    "LinearAlgebraError", "PrimeField", "FiniteDimensionalSpace", "LinearMap",
+    "LinearSubspace", "InvariantSubspaceCertificate", "QuotientConstruction",
+    "certify_invariant_subspace", "verify_invariant_subspace_certificate",
+    "construct_quotient_operator", "verify_quotient_operator",
+    "observability_matrix", "unobservable_subspace",
 ]
