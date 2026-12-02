@@ -456,3 +456,24 @@ experiment, not a new VGI opcode or an expansion of the interpreter's domain.
 The [HFR-002 live graph integration workflow](../../.github/workflows/hfr-002-live-graph-integration.yml) checks out the pinned In-Formation-Space graph adapter, regenerates the GPT-2 topology from public Hub metadata and Safetensors headers, and imports the actual 160-tensor / 150-operation / 337-edge graph into this ProofGround adapter.
 
 The passing live run creates 654 obligations; all 654 remain unverified and none are kernel-accepted. The graph is regenerated without reading weight payload bytes. This validates the cross-repository description/proof-planning handoff, not neural execution or theorem proving.
+
+
+## Finite-field invariant subspaces and quotient operators
+
+The linear-quotient research layer is separate from the Signal8 runtime and the
+existing Z/mZ operator backend. It models finite-dimensional spaces over an
+explicit prime field GF(p), certifies T-invariant subspaces as F_p[t]-modules,
+and constructs the induced operator on V/M.
+
+Its independent checker verifies the quotient projection, complement section,
+and exact commuting equation pi after T = T_bar after pi. The observability
+helper also computes the largest T-invariant subspace invisible to a declared
+linear sensor. For a one-action linear Ground with linear outputs, the
+resulting quotient agrees exactly with VGI's infinite-horizon predictive
+behavioral quotient. General observer quotients need not be linear quotients.
+
+See [INVARIANT_SUBSPACE_QUOTIENTS.md](docs/INVARIANT_SUBSPACE_QUOTIENTS.md)
+for the mathematical contract, API, proof obligations, tests, and limitations.
+Run the focused regression with:
+
+    python -m unittest discover -s tests -p 'test_linear_quotients.py' -v
