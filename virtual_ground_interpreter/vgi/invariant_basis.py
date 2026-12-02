@@ -300,11 +300,17 @@ class JointEigenspaceDiscovery:
 
 
 def _projective_representatives(dimension: int, p: int):
-    """Enumerate each one-dimensional direction exactly once, first nonzero=1."""
-    for vector in product(range(p), repeat=dimension):
-        first = next((value for value in vector if value != 0), None)
-        if first == 1:
-            yield tuple(vector)
+    """Enumerate each projective direction once in O(number of directions).
+
+    Choose the position of the first nonzero coordinate, set it to one,
+    force all earlier coordinates to zero, and enumerate only the tail.
+    This avoids scanning p**n ordinary vectors just to retain projective
+    representatives.
+    """
+    for pivot in range(dimension):
+        prefix = (0,) * pivot + (1,)
+        for tail in product(range(p), repeat=dimension - pivot - 1):
+            yield prefix + tuple(tail)
 
 
 def discover_joint_eigenspace_blocks(
