@@ -133,6 +133,28 @@ class FiniteFieldInvariantQuotientTests(unittest.TestCase):
         forged = replace(quotient, induced_operator=bad_map)
         self.assertFalse(verify_quotient_operator(self.operator, subspace, forged))
 
+    def test_non_coordinate_invariant_line_over_five_element_field(self):
+        field = PrimeField(5)
+        space = FiniteDimensionalSpace("W", 2, field)
+        operator = LinearMap(
+            "dense-symmetric",
+            space,
+            space,
+            ((2, 1), (1, 2)),
+        )
+        # This invariant line is not a coordinate axis.
+        subspace = LinearSubspace(space, ((1, 1),))
+        certificate = certify_invariant_subspace(operator, subspace)
+        quotient = construct_quotient_operator(operator, subspace)
+        self.assertTrue(verify_invariant_subspace_certificate(operator, subspace, certificate))
+        self.assertTrue(verify_quotient_operator(operator, subspace, quotient))
+        self.assertEqual(quotient.quotient_space.dimension, 1)
+        for vector in product(range(5), repeat=2):
+            self.assertEqual(
+                quotient.project(operator.apply(vector)),
+                quotient.advance(quotient.project(vector)),
+            )
+
     def test_zero_and_full_subspaces_have_valid_quotients(self):
         zero = LinearSubspace(self.space, ())
         identity_quotient = construct_quotient_operator(self.operator, zero)
