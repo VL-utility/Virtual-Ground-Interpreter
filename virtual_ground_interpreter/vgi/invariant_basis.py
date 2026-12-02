@@ -324,7 +324,9 @@ def discover_joint_eigenspace_blocks(
     first = items[0]
     n = first.domain.dimension
     p = first.field.modulus
-    total = (p**n - 1) // (p - 1) if n else 0
+    if n < 1:
+        raise BasisDiscoveryError("joint-eigenspace discovery requires positive dimension")
+    total = (p**n - 1) // (p - 1)
     if total > max_projective_points:
         raise BasisDiscoveryError(
             f"search requires {total} projective points, above cap {max_projective_points}"
@@ -379,10 +381,16 @@ def verify_joint_eigenspace_discovery(
         return False
     if discovery.operator_fingerprints != tuple(op.fingerprint for op in items):
         return False
-    if discovery.scanned_projective_points != discovery.total_projective_points:
-        return False
     p = items[0].field.modulus
     n = items[0].domain.dimension
+    expected_total = (p**n - 1) // (p - 1) if n else 0
+    if (n < 1 or discovery.total_projective_points != expected_total
+            or discovery.scanned_projective_points != expected_total
+            or discovery.status not in ("complete", "partial")):
+        return False
+    signatures = tuple(block.eigenvalues for block in discovery.eigenspaces)
+    if signatures != tuple(sorted(set(signatures))):
+        return False
     for eigenspace in discovery.eigenspaces:
         if len(eigenspace.eigenvalues) != len(items):
             return False
@@ -400,12 +408,17 @@ def verify_joint_eigenspace_discovery(
                     return False
     combined = tuple(vector for block in discovery.eigenspaces for vector in block.basis)
     spanned = _rank(combined, n, p)
-    if spanned != discovery.spanned_dimension:
+    basis_count = sum(len(block.basis) for block in discovery.eigenspaces)
+    if spanned != discovery.spanned_dimension or spanned != basis_count:
         return False
     if discovery.status == "complete":
-        if spanned != n or sum(len(block.basis) for block in discovery.eigenspaces) != n:
+        if spanned != n or discovery.certificate is None:
             return False
-        if discovery.certificate is None:
+        if discovery.certificate.basis_columns != combined:
+            return False
+        if discovery.certificate.block_sizes != tuple(
+            len(block.basis) for block in discovery.eigenspaces
+        ):
             return False
         return verify_common_block_diagonalization(items, discovery.certificate)
     return discovery.status == "partial" and discovery.certificate is None and spanned < n
