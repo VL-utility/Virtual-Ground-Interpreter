@@ -122,6 +122,12 @@ from .invariant_basis import (
     verify_joint_eigenspace_discovery,
 )
 
+from .invariant_modules import (
+    CommonInvariantModuleDecomposition, InvariantModuleError,
+    discover_common_invariant_decomposition,
+    verify_common_invariant_module_decomposition,
+)
+
 __version__ = "0.2.0"
 
 __all__ = [
@@ -190,4 +196,7 @@ __all__ = [
     "JointEigenspaceDiscovery", "certify_common_block_diagonalization",
     "verify_common_block_diagonalization", "discover_joint_eigenspace_blocks",
     "verify_joint_eigenspace_discovery",
+    "InvariantModuleError", "CommonInvariantModuleDecomposition",
+    "discover_common_invariant_decomposition",
+    "verify_common_invariant_module_decomposition",
 ]
