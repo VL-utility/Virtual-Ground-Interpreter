@@ -496,3 +496,23 @@ See [HIDDEN_INVARIANT_BASIS_DISCOVERY.md](docs/HIDDEN_INVARIANT_BASIS_DISCOVERY.
 and [vgi/invariant_basis.py](vgi/invariant_basis.py). Run:
 
     python -m unittest discover -s tests -p 'test_invariant_basis.py' -v
+
+
+## Exhaustive common invariant-module decomposition
+
+The finite-field research layer now also enumerates every subspace in a bounded
+GF(p) space using exact RREF forms and Gaussian-binomial counts. It checks
+whether an operator family splits into two nonzero common invariant direct
+summands. This discovers decompositions whose blocks have no eigenvectors over
+the current field, unlike joint-eigenspace search.
+
+A negative exhaustive result is reported as **indecomposable**, not
+irreducible: a proper invariant subspace may exist without an invariant
+complement. Search is refused before enumeration when the total subspace count
+exceeds the declared cap.
+
+See [COMMON_INVARIANT_MODULE_DECOMPOSITION.md](docs/COMMON_INVARIANT_MODULE_DECOMPOSITION.md)
+and [vgi/invariant_modules.py](vgi/invariant_modules.py). Run:
+
+    python -m unittest discover -s tests -p 'test_invariant_modules.py' -v
+    python examples/run_invariant_module_decomposition.py
